@@ -1,0 +1,1414 @@
+:root{
+  --purple: rgb(82,45,128);
+  --hover: rgb(177,2,177);
+  --gray: #f2f2f2;
+  --orange: #F56600;
+  --contentW: 1200px;
+}
+
+/* ===== Base ===== */
+body{
+  margin: 0;
+  background: var(--gray);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.hidden{ display: none; }
+
+.page{
+  padding: 20px 24px;
+}
+
+/* Make all h1 consistent and “section-like” */
+.page h1{
+  font-size: 28pt;
+  font-weight: 800;
+  margin: 6px 0 18px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e6e6e6;
+}
+
+/* Make cards slightly rounded to match your other pages */
+.newsCard, .joinCard, .contactCard, .researchTextBlock{
+  border-radius: 6px;
+}
+
+
+.page p{
+  line-height: 1.6;
+  margin: 0.6em auto 1.2em;
+}
+
+.underline{ text-decoration: underline; }
+
+/* ===== Header ===== */
+#Title_Block{
+  background: white;
+  margin-top: 0;          /* remove gray line */
+  padding-top: 8px;       /* creates the same “breathing room” */
+}
+
+
+#headerInner{
+  max-width: var(--contentW);
+  margin: 0 auto;
+  padding: 0px 24px 8px;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+#logoLink{
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-decoration: none;
+}
+
+#logo{
+  height: 55px;
+  width: auto;
+  display: block;
+  transform: translateX(40px);
+}
+
+#headerSpacer{
+  width: 60px;
+}
+
+#pageTitle{
+  text-align: center;
+  transform: translateX(-40px); /* your current nudge */
+}
+
+#Title1{
+  font-size: 25pt;
+  margin: 0 0 4px;
+  font-weight: 800;
+}
+
+#Title2{
+  font-size: 18pt;
+  margin: 0;
+  font-weight: 500;
+}
+
+#orangeAccent{
+  height: 4px;
+  background: var(--orange);
+}
+
+/* ===== Banner ===== */
+#banner{
+  background: var(--purple);
+}
+
+#bannerInner{
+  max-width: var(--contentW);
+  margin: 0 auto;
+  padding: 0.3rem 0.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+  box-sizing: border-box;
+}
+
+.bannerButton{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 14pt;
+  font-weight: 500;
+  line-height: 1.1;
+
+  padding: 0.25rem 10px;
+  cursor: pointer;
+  user-select: none;
+
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.bannerButton:hover{
+  background: var(--hover);
+  transform: translateY(-1px);
+}
+
+/* Vertical dividers between banner tabs */
+#bannerInner{
+  max-width: var(--contentW);
+  margin: 0 auto;
+  padding: 0.3rem 0.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+  box-sizing: border-box;
+}
+
+.navItem{
+  position: relative;
+  display: flex;              /* lets the bannerButton fill the cell */
+}
+
+.navItem .bannerButton{
+  width: 100%;
+}
+
+/* Vertical dividers between top-level tabs */
+.navItem:not(:last-child)::after{
+  content:"";
+  position:absolute;
+  top: 20%;
+  bottom: 20%;
+  right: -0.15rem;            /* aligns with your grid gap */
+  width: 1px;
+  background: rgba(220,220,220,0.6);
+  pointer-events: none;
+}
+
+
+/* Dropdown wrapper behaves like a single tab in the grid */
+.navDropdown{
+  position: relative;
+}
+
+/* Dropdown menu */
+.dropdownMenu{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+
+  background: var(--purple);
+  border-top: 1px solid rgba(255,255,255,0.25);
+
+  display: none;
+  z-index: 50;
+}
+
+/* Items inside dropdown */
+.dropdownItem{
+  color: white;
+  padding: 10px 12px;
+  font-size: 13pt;
+  cursor: pointer;
+  user-select: none;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.dropdownItem:hover{
+  background: var(--hover);
+}
+
+/* Show dropdown on hover */
+.navDropdown:hover .dropdownMenu{
+  display: block;
+}
+
+/* ===== Content panel ===== */
+#sitePanel{
+  max-width: var(--contentW);
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 0 14px rgba(0,0,0,0.10);
+}
+
+/* ===== Slideshow ===== */
+.slideshow{
+  position: relative;
+  max-width: 100%;
+  margin: 12px auto 18px;
+  overflow: hidden;
+  border: 6px solid black;
+}
+
+.slides{
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: #000;
+}
+
+.slide{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000;
+
+  opacity: 0;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.slide.is-active{ opacity: 1; }
+
+.slideBtn{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+
+  border: none;
+  background: rgba(97, 96, 96, 0.35);
+  color: white;
+  font-size: 28px;
+  padding: 10px 12px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.slideBtn:hover{ background: rgba(213, 212, 212, 0.55); }
+.slideBtn.prev{ left: 10px; }
+.slideBtn.next{ right: 10px; }
+
+.dots{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 6;
+
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+
+  pointer-events: auto;
+}
+
+.dot{
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255,255,255,0.6);
+}
+
+.dot.is-active{ background: rgba(255,255,255,0.95); }
+
+/* Home spacing */
+.textBox{
+  margin-top: 30px;
+}
+
+/* Elevated content box on Home page */
+.orangeTextBox{
+  max-width: 1200px;
+  margin: 0 auto 20px;
+  padding: 24px 28px 20px;
+
+  background-color: #fafafa;     /* white / very light gray */
+  color: #111;                   /* normal text color */
+
+
+  /* Shadow to lift it off the page */
+ box-shadow:
+  0 4px 10px rgba(0,0,0,0.16),
+  0 16px 30px rgba(0,0,0,0.12);
+
+  text-align: center;
+
+  position: relative;            /* required for orange stripe */
+}
+.orangeText strong{
+  font-weight: 700;
+  color: var(--purple);
+}
+
+
+/* Orange stripe at bottom of box */
+.orangeTextBox::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 6px;
+  background-color: var(--orange);
+}
+
+
+.orangeText{
+  color: white;
+  font-size: 14pt;
+  font-weight: 200;
+  margin-bottom: 30px;
+}
+
+/* Text inside the elevated box */
+.orangeTextBox .orangeText,
+.orangeTextBox .researchTitle,
+.orangeTextBox .researchList li{
+  color: #111;
+}
+
+.researchTitle{
+  color: white;
+  font-size: 17pt;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.researchList{
+  list-style-position: inside;
+  padding-left: 0;
+  margin: 0 auto;
+}
+
+.researchList li{
+  color: white;
+  font-size: 14pt;
+  font-weight: 200;
+  line-height: 1.6;
+}
+
+/* ===== NEWS: staggered alternating timeline ===== */
+/* ===== NEWS: staggered alternating timeline (FIXED) ===== */
+.newsTimeline{
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 0 24px;
+
+  --branchReach: 22px;
+  --dotSize: 16px;
+  --gapY: 30px;
+}
+
+/* center vertical line */
+.newsTimeline::before{
+  content:"";
+  position:absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.15);
+}
+
+/* two-column grid */
+.newsGrid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 34px;
+  row-gap: var(--gapY);
+  align-items: start;
+}
+
+/* card base */
+.newsCard{
+  position: relative;
+  background: #fafafa;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+  padding: 16px 18px 18px;
+
+  width: 100%;
+  max-width: 500px;   /* ← KEY: narrower cards */
+}
+
+
+/* orange stripe bottom (KEEP on ::after) */
+.newsCard::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: 6px;
+  background: var(--orange);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* placement: use YOUR left/right classes ONLY */
+.newsCard.left{
+  grid-column: 1;
+  justify-self: end;
+  margin-right: var(--branchReach);
+}
+
+.newsCard.right{
+  grid-column: 2;
+  justify-self: start;
+  margin-left: var(--branchReach);
+}
+
+/* stagger only the right cards */
+.newsCard.right{
+  transform: translateY(18px);
+}
+
+/* DOT: keep on ::before */
+.newsCard.left::before,
+.newsCard.right::before{
+  content:"";
+  position:absolute;
+  top: 22px;
+  width: var(--dotSize);
+  height: var(--dotSize);
+  border-radius: 999px;
+  background: var(--orange);
+  box-shadow: 0 0 0 4px #fff;
+  z-index: 2;
+}
+
+.newsCard.left::before{
+  right: calc(-1 * var(--branchReach) - var(--dotSize)/2);
+}
+
+.newsCard.right::before{
+  left: calc(-1 * var(--branchReach) - var(--dotSize)/2);
+}
+
+/* BRANCH LINE: drawn by the new .branch element (no pseudo collision) */
+.newsCard .branch{
+  position: absolute;
+  top: 30px; /* align with dot */
+  height: 2px;
+  background: rgba(0,0,0,0.18);
+  z-index: 1;
+}
+
+.newsCard.left .branch{
+  right: calc(-1 * var(--branchReach));
+  width: var(--branchReach);
+}
+
+.newsCard.right .branch{
+  left: calc(-1 * var(--branchReach));
+  width: var(--branchReach);
+}
+
+/* Typography */
+.newsDate{
+  color: var(--purple);
+  font-weight: 800;
+  font-size: 13pt;
+  margin-bottom: 6px;
+}
+
+.newsTitle{
+  font-weight: 900;
+  font-size: 18pt;
+  margin-bottom: 10px;
+}
+
+.newsCard p{
+  margin: 0 0 10px;
+  line-height: 1.55;
+  font-size: 13.5pt;
+}
+
+.newsLink{
+  display: inline-block;
+  margin: 4px 0 10px;
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ===== Timeline images (no stretching) ===== */
+.newsImg{
+  width: 100%;
+  max-width: 100%;
+  height: auto;           /* preserve aspect ratio */
+  object-fit: contain;    /* never distort */
+  display: block;
+
+  margin-top: 10px;
+  border-radius: 6px;
+}
+
+
+/* Mobile: stack */
+@media (max-width: 900px){
+  .newsTimeline::before{
+    left: 18px;
+    transform: none;
+  }
+
+  .newsGrid{
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+    padding-left: 34px;
+  }
+
+  .newsCard.left,
+  .newsCard.right{
+    grid-column: 1;
+    justify-self: start;
+    margin: 0;
+    transform: none;
+  }
+
+  .newsCard.left::before,
+  .newsCard.right::before{
+    left: -28px;
+    right: auto;
+  }
+
+  .newsCard .branch{
+    left: -18px;
+    right: auto;
+    width: 18px;
+  }
+}
+
+
+/* =========================
+   PEOPLE
+   ========================= */
+
+.piCard{
+  max-width: 980px;
+  margin: 0 auto 26px;
+  background: #fafafa;
+  padding: 22px 26px 28px;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.14),
+    0 12px 24px rgba(0,0,0,0.10);
+  border-radius: 6px;
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 22px;
+  align-items: center;
+  text-align: center;
+}
+
+.piCard::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: 6px;
+  background: var(--orange);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.piImg{
+  width: 170px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 999px;
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.piName{
+  margin: 0 0 6px;
+  font-size: 22pt;
+  font-weight: 800;
+  color: #111;
+}
+
+.piRole{
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: var(--purple);
+  margin-bottom: 10px;
+}
+
+.piBio{
+  margin: 0 auto 10px;
+  font-size: 13.5pt;
+  line-height: 1.6;
+  max-width: 650px;
+}
+
+.piLinks{
+  font-size: 13.5pt;
+  font-weight: 600;
+}
+
+.piLink{
+  color: var(--purple);
+  text-decoration: underline;
+  font-weight: 800;
+}
+
+.piLink:hover{ color: var(--hover); }
+
+.piSep{
+  margin: 0 10px;
+  color: rgba(0,0,0,0.35);
+}
+
+/* Two big clickable cards */
+.peopleGrid{
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.peopleCard{
+  background: #fafafa;
+  padding: 22px 26px 28px;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.14),
+    0 12px 24px rgba(0,0,0,0.10);
+  border-radius: 6px;
+  position: relative;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+.peopleCard::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: 6px;
+  background: var(--orange);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.peopleCard h2{
+  margin: 0 0 10px;
+  font-size: 20pt;
+  font-weight: 800;
+  color: #111;
+}
+
+.peopleCard p{
+  margin: 0 0 14px;
+  font-size: 13.5pt;
+  line-height: 1.6;
+}
+
+.peopleCta{
+  font-weight: 900;
+  color: var(--purple);
+  text-decoration: underline;
+}
+
+.peopleCard:hover{
+  transform: translateY(-2px);
+  transition: transform 0.15s ease;
+}
+
+/* Alumni link row */
+.alumniLinkRow{
+  max-width: 980px;
+  margin: 18px auto 0;
+  text-align: center;
+}
+
+.alumniLink{
+  display: inline-block;
+  font-size: 14.5pt;
+  font-weight: 900;
+  color: var(--purple);
+  text-decoration: underline;
+  padding: 10px 14px;
+}
+
+.alumniLink:hover{ color: var(--hover); }
+
+/* Lists of people (Grad / Undergrad pages) */
+.peopleList{
+  max-width: 980px;
+  margin: 0 auto 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.personCard{
+  background: #fafafa;
+  padding: 18px 20px 22px;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.14),
+    0 12px 24px rgba(0,0,0,0.10);
+  border-radius: 6px;
+  position: relative;
+
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.personCard::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: 6px;
+  background: var(--orange);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.personImg{
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 999px;
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.personName{
+  font-size: 17pt;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.personMeta{
+  font-size: 13pt;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: 8px;
+}
+
+.personFocus{
+  font-size: 13.5pt;
+  line-height: 1.6;
+  margin-bottom: 6px;
+}
+
+.personLinks{
+  font-size: 13pt;
+  font-weight: 700;
+}
+
+.personLink{
+  color: var(--purple);
+  text-decoration: underline;
+}
+
+.personLink:hover{ color: var(--hover); }
+
+.dotSep{
+  margin: 0 8px;
+  color: rgba(0,0,0,0.35);
+}
+
+/* Alumni page layout */
+.alumniGrid{
+  max-width: 980px;
+  margin: 0 auto 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.alumniCard{
+  background: #fafafa;
+  padding: 18px 20px 22px;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.14),
+    0 12px 24px rgba(0,0,0,0.10);
+  border-radius: 6px;
+  position: relative;
+}
+
+.alumniCard::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: 6px;
+  background: var(--orange);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.alumniCard h2{
+  margin: 0 0 10px;
+  font-size: 17pt;
+  font-weight: 900;
+  color: var(--purple);
+}
+
+.alumniList{
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.6;
+  font-size: 13.5pt;
+}
+
+/* Responsive */
+@media (max-width: 950px){
+  .piCard{
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .peopleGrid{
+    grid-template-columns: 1fr;
+  }
+
+  .personCard{
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .alumniGrid{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================
+   PEOPLE: PI clickable + PI page
+   ========================= */
+
+.piCard--clickable{
+  cursor: pointer;
+  user-select: none;
+}
+
+.piCard--clickable:hover{
+  transform: translateY(-2px);
+  transition: transform 0.15s ease;
+}
+
+.piQuick{
+  font-size: 13.5pt;
+  line-height: 1.6;
+  margin: 10px auto 10px;
+}
+
+.piCta{
+  font-weight: 900;
+  color: var(--purple);
+  text-decoration: underline;
+  margin-top: 6px;
+}
+
+/* PI Profile page container */
+.piProfile{
+  max-width: 980px;
+  margin: 0 auto 20px;
+
+  background: #fafafa;
+  padding: 22px 26px 28px;
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.14),
+    0 12px 24px rgba(0,0,0,0.10);
+
+  border-radius: 6px;
+  position: relative;
+}
+
+.piProfile::after{
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height: 6px;
+  background: var(--orange);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.piProfileTop{
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.piProfileImg{
+  width: 200px;
+  height: 200px;
+  border-radius: 999px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.piProfileName{
+  margin: 0 0 6px;
+  font-size: 22pt;
+  font-weight: 900;
+}
+
+.piProfileTitle{
+  font-size: 14.5pt;
+  font-weight: 800;
+  color: var(--purple);
+  margin-bottom: 12px;
+}
+
+.piProfileContacts{
+  font-size: 13.5pt;
+  line-height: 1.7;
+}
+
+.piProfileSection{
+  margin-top: 18px;
+}
+
+.piSectionHeading{
+  margin: 0 0 10px;
+  font-size: 16.5pt;
+  font-weight: 900;
+  color: var(--purple);
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 6px;
+}
+
+.piEduList{
+  margin: 0;
+  padding-left: 22px;
+  font-size: 13.5pt;
+  line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 950px){
+  .piProfileTop{
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.piProfile a,
+.piQuick a,
+.piProfileContacts a{
+  color: var(--purple);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.piProfile a:hover,
+.piQuick a:hover,
+.piProfileContacts a:hover{
+  color: var(--hover);
+}
+
+
+/* ===== Research Page (new alternating sections) ===== */
+.researchSection{
+  max-width: var(--contentW);
+  margin: 0 auto;
+  padding: 0 0 40px;
+}
+
+.researchRow{
+  display: grid;
+  grid-template-columns: 1.1fr 1fr; /* image | text */
+  gap: 28px;
+  align-items: center;
+}
+.researchRow + .researchRow{
+  margin-top: 48px;
+}
+.researchRow--right{
+  grid-template-columns: 1fr 1.1fr; /* text | image */
+}
+
+.researchRow--right .researchTextBlock{ order: 1; }
+.researchRow--right .researchImgWrap{ order: 2; }
+
+/* ===== Research images (no stretching) ===== */
+.researchImgWrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.researchImg{
+  width: 100%;
+  max-width: 520px;     /* caps image size so it doesn’t blow up */
+  height: auto;         /* preserves aspect ratio */
+  object-fit: contain;  /* NEVER stretch */
+  display: block;
+}
+
+
+.researchHeading{
+  margin: 0 0 10px;
+  font-size: 22pt;
+  font-weight: 700;
+}
+
+.researchBullets{
+  margin: 0 0 16px;
+  padding-left: 22px;
+  line-height: 1.6;
+  font-size: 14pt;
+}
+
+/* ===== Research text card ===== */
+.researchTextBlock{
+  background: #fafafa;                 /* white / light gray */
+  padding: 22px 26px 28px;             /* extra bottom padding for stripe */
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.14),
+    0 12px 24px rgba(0,0,0,0.10);
+
+  border-radius: 4px;
+  position: relative;                  /* REQUIRED for stripe */
+}
+.researchTextBlock::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 5px;
+  background-color: var(--orange);
+}
+
+
+.learnMore{
+  display: inline-block;
+  padding: 10px 16px;
+  border: 2px solid var(--orange);
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.learnMore:hover{
+  background: var(--orange);
+  color: white;
+}
+
+/* =========================
+   PUBLICATIONS (REPLACE ALL YOUR PUB CSS WITH THIS)
+   ========================= */
+
+/* Container */
+.pubSection{
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+/* Each year = its own white/light card with orange stripe */
+.pubYearCard{
+  background: #fafafa;
+  padding: 20px 24px 28px;   /* extra bottom space for stripe */
+  margin: 0 0 22px;
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.14),
+    0 12px 24px rgba(0,0,0,0.10);
+
+  border-radius: 6px;
+  position: relative;
+}
+
+/* Orange stripe */
+.pubYearCard::after{
+  content:"";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  height: 6px;
+  background: var(--orange);
+
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* Year title inside each box */
+.pubYearHeading{
+  margin: 0 0 12px;
+  font-size: 22pt;
+  font-weight: 800;
+  color: var(--purple);
+
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 6px;
+}
+
+/* Publication list styling */
+.pubList{
+  list-style: disc;
+  padding-left: 22px;
+  margin: 0;
+}
+
+.pubList li{
+  font-size: 13.5pt;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+/* Optional: make links in pubs look consistent */
+.pubSection a{
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.pubSection a:hover{
+  color: var(--hover);
+}
+
+
+/* Mobile spacing tweaks */
+@media (max-width: 950px){
+  .pubYearCard{
+    padding: 18px 18px 26px;
+  }
+  .pubYearHeading{
+    font-size: 20pt;
+  }
+  .pubList li{
+    font-size: 13pt;
+  }
+}
+
+/* DOI link styling */
+.doiLink{
+  color: var(--purple);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.doiLink:hover{
+  color: var(--hover);
+}
+
+.plainUrl{
+  word-break: break-word;
+}
+
+/* ===== JOIN OUR LAB (WORKING SIDE-BY-SIDE) ===== */
+.joinGrid{
+  max-width: var(--contentW);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* forces 2 columns */
+  gap: 32px;
+  align-items: start;
+}
+
+/* Card matches your other pages: light bg, shadow, orange stripe bottom */
+.joinCard{
+  width: 100%;
+  box-sizing: border-box;
+
+  background: #fafafa;
+  padding: 24px 28px 30px;
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.16),
+    0 16px 30px rgba(0,0,0,0.12);
+
+  position: relative;
+}
+
+.joinCard::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background-color: var(--orange);
+}
+
+.joinHeading{
+  margin: 0 0 14px;
+  font-size: 22pt;
+  font-weight: 700;
+}
+
+.joinSubsection{
+  margin-top: 18px;
+}
+
+.joinSubsection h3{
+  margin: 0 0 8px;
+  font-size: 15.5pt;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.joinList{
+  padding-left: 22px;
+  margin: 8px 0 0;
+  font-size: 14pt;
+  line-height: 1.6;
+}
+
+.joinBodyText{
+  font-size: 14pt;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+/* Email footer at bottom of Join page */
+.joinEmail{
+  max-width: var(--contentW);
+  margin: 28px auto 0;
+  padding-top: 16px;
+  border-top: 2px solid #ddd;
+  text-align: center;
+  font-size: 14.5pt;
+  font-weight: 600;
+}
+
+.joinEmail a{
+  color: var(--purple);
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.joinEmail a:hover{
+  color: var(--hover);
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 950px){
+  .joinGrid{
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+/* ===== Contact page layout ===== */
+.contactLayout{
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr; /* wider text, narrower image */
+  gap: 40px;
+  align-items: center;
+}
+
+/* Contact text card (same vibe as researchTextBlock) */
+.contactCard{
+  background: #fafafa;
+  padding: 22px 26px 28px;
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.14),
+    0 12px 24px rgba(0,0,0,0.10);
+  border-radius: 4px;
+  position: relative;
+}
+
+.contactCard::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background-color: var(--orange);
+}
+
+.contactCard p{
+  margin: 0 0 14px;
+  font-size: 14pt;
+  line-height: 1.6;
+}
+
+.contactName{
+  margin-bottom: 18px;
+}
+
+.contactInfo{
+  display: grid;
+  gap: 10px;
+  font-size: 14pt;
+  line-height: 1.5;
+}
+
+.contactLink{
+  color: var(--purple);
+  text-decoration: underline;
+  font-weight: 600;
+}
+.contactLink:hover{
+  color: var(--hover);
+}
+
+/* Image */
+.contactImgWrap{
+  display: flex;
+  justify-content: center;
+  align-items: center;  /* vertical centering */
+}
+
+.contactImg{
+  width: 100%;
+  max-width: 300px;   /* compact, clean */
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.contactImgWrap{
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.contactIntro{
+  font-weight: 700;
+  font-size: 14.5pt;
+  margin-bottom: 16px;
+}
+
+
+/* Responsive */
+@media (max-width: 950px){
+  .contactLayout{
+    grid-template-columns: 1fr;
+  }
+  .contactImg{
+    height: 240px;
+  }
+}
+
+
+
+/* ===== Footer (thinner + full width) ===== */
+#siteFooter{
+  width: 100%;
+  background-color: var(--purple);
+}
+
+.footerInner{
+  max-width: var(--contentW);
+  margin: 0 auto;
+  padding: 8px 16px;      /* thinner */
+  color: white;
+  font-size: 12pt;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 950px){
+  #bannerInner{
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .slides{
+    height: 240px;
+  }
+
+  .researchRow,
+  .researchRow--right{
+    grid-template-columns: 1fr;
+  }
+
+  .researchRow--right .researchTextBlock,
+  .researchRow--right .researchImgWrap{
+    order: initial;
+  }
+
+
+}

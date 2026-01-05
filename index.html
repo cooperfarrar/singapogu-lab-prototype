@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singapogu Lab | Clemson University</title>
+  <link rel="stylesheet" href="Styling.css" />
+</head>
+
+<body>
+  <!-- Header (full width) -->
+  <div id="Title_Block">
+    <div id="headerInner">
+      <a id="logoLink" href="https://www.clemson.edu/cecas/departments/bioe/" target="_blank" rel="noopener">
+        <img src="clemson_bio_logo.png" alt="Clemson Bioengineering" id="logo">
+      </a>
+
+      <div id="pageTitle">
+        <h1 id="Title1">Singapogu Lab</h1>
+        <h2 id="Title2">Principal Investigator: Dr. Joseph Singapogu</h2>
+      </div>
+
+      <!-- spacer to balance logo so title stays centered -->
+      <div id="headerSpacer" aria-hidden="true"></div>
+    </div>
+
+    <div id="orangeAccent" aria-hidden="true"></div>
+  </div>
+
+  <!-- Full-width banner background -->
+  <div id="banner">
+    <div id="bannerInner">
+  <div class="navItem"><div class="bannerButton" data-target="HomePage">Home</div></div>
+  <div class="navItem"><div class="bannerButton" data-target="NewsPage">News</div></div>
+  <div class="navItem navDropdown">
+  <div class="bannerButton" data-target="PeoplePage">People</div>
+
+  <div class="dropdownMenu">
+    <div class="dropdownItem" data-target="PeoplePIPage">Principal Investigator</div>
+    <div class="dropdownItem" data-target="PeopleGradPage">Graduate Students</div>
+    <div class="dropdownItem" data-target="PeopleUndergradPage">Undergraduate Students</div>
+    <div class="dropdownItem" data-target="PeopleAlumniPage">Where Our Alumni Go</div>
+  </div>
+</div>
+
+
+  <div class="navItem navDropdown">
+    <div class="bannerButton" data-target="ResearchPage">Research</div>
+    <div class="dropdownMenu">
+      <div class="dropdownItem" data-target="ResearchSkillPage">Simulation &amp; Skill Assessment</div>
+      <div class="dropdownItem" data-target="ResearchRoboticsPage">Robotics &amp; Procedure Guidance</div>
+    </div>
+  </div>
+
+  <div class="navItem"><div class="bannerButton" data-target="PublicationsPage">Publications</div></div>
+  <div class="navItem"><div class="bannerButton" data-target="JoinOurLabPage">Join Our Lab</div></div>
+  <div class="navItem"><div class="bannerButton" data-target="ContactUsPage">Contact Us</div></div>
+</div>
+  </div>
+
+  <!-- Gray sides start here (content panel) -->
+  <div id="sitePanel">
+    <main id="pageContainer">
+
+      <!-- HOME -->
+      <div id="HomePage" class="page">
+        <div class="slideshow" aria-label="Lab slideshow">
+          <button class="slideBtn prev" type="button" aria-label="Previous slide">&#10094;</button>
+
+          <div class="slides">
+            <img class="slide is-active" src="homepageimage2.jpg" alt="Slide 1">
+            <img class="slide" src="suturecoachimage.jpg" alt="Slide 2">
+            <img class="slide" src="singapoguworkingimage.png" alt="Slide 3">
+            <img class="slide" src="website_design3.png" alt="Slide 4">
+          </div>
+
+          <button class="slideBtn next" type="button" aria-label="Next slide">&#10095;</button>
+
+          <div class="dots" aria-label="Slide navigation">
+            <button class="dot is-active" type="button" aria-label="Go to slide 1"></button>
+            <button class="dot" type="button" aria-label="Go to slide 2"></button>
+            <button class="dot" type="button" aria-label="Go to slide 3"></button>
+            <button class="dot" type="button" aria-label="Go to slide 4"></button>
+          </div>
+        </div>
+
+        <div class="orangeDivider"></div>
+
+        <div class="textBox">
+          <center>
+            <h1>Welcome to the Singapogu Lab!</h1>
+
+            <div class="orangeTextBox">
+              <div class="orangeText">
+                <p>
+                  Our lab focuses on creating tools that
+                  <span class="underline">aid clinicians to assess and enhance their clinical skill</span>
+                  in order to ultimately improve patient care.
+                  <strong>
+                    We specialize in the development of medical simulators and associated technologies to 
+                    improve clinical care by integrating state-of-the-art sensors, robotic technology, devices and computational tools.
+                  </strong>
+                  Realizing that progress towards such a goal is only possible through
+                  <span class="underline">multi-disciplinary engagement</span>.
+                </p>
+              </div>
+
+              <div class="researchTitle">
+                Most of our research seeks to address two research questions:
+              </div>
+
+              <ul class="researchList">
+                <li>
+                  Can clinical skill be accurately assessed by integrating sensors, robotic technology, and computational methods
+                  <em>(e.g., robotic surgery, needle insertion)</em>?
+                </li>
+                <li>
+                  Can sensor data from simulators enable improvement in clinical skill?
+                </li>
+              </ul>
+            </div>
+          </center>
+        </div>
+      </div>
+
+<!-- NEWS -->
+<div id="NewsPage" class="page hidden">
+  <h1>Lab News</h1>
+
+  <div class="newsTimeline">
+    <div class="newsGrid">
+
+      <!-- 1 LEFT -->
+      <article class="newsCard left">
+        <span class="branch" aria-hidden="true"></span>
+        <div class="newsDate">Feb 19, 2023</div>
+        <div class="newsTitle">CanSim featured at ASDIN 19th Annual Scientific Meeting</div>
+        <p>
+          CanSim was featured in the American Society of Diagnostic and Interventional Nephrology (ASDIN)
+          19th Annual Scientific Meeting (February 2023, Orlando, USA). “We have sensor-ised cannulation:
+          rather than the subjective opinion of a dialysis technician, the expertise will be measured by sensors,”
+          said Joseph Singapogu who led the team that developed the cannulation simulator.
+        </p>
+        <a class="newsLink"
+           href="https://renalinterventions.net/one-minute-check-and-cannulation-simulator-promise-improvements-to-dialysis-access/"
+           target="_blank" rel="noopener">
+          Read the article on Renal Interventions
+        </a>
+      </article>
+
+      <!-- 2 RIGHT -->
+      <article class="newsCard right">
+        <span class="branch" aria-hidden="true"></span>
+        <div class="newsDate">June 20, 2022</div>
+        <div class="newsTitle">IEEE Access publication</div>
+        <p>
+          Congratulations to Lydia Petersen and Zhanhe “Kevin” Liu for publishing their original article titled
+          “Simulator-Based Metrics for Quantifying Vascular Palpation Skill for Cannulation” in IEEE Access.
+        </p>
+        <img class="newsImg" src="news_ieeeaccess.png" alt="IEEE Access publication">
+      </article>
+
+      <!-- 3 LEFT -->
+      <article class="newsCard left">
+        <span class="branch" aria-hidden="true"></span>
+        <div class="newsDate">Apr 20, 2022</div>
+        <div class="newsTitle">Creative Inquiry students accepted to present</div>
+        <p>
+          Two undergraduate students collaborating with Singapogu Lab through Clemson’s Creative Inquiry (CI)
+          program have been accepted to present their work in the 5th Annual Clemson University Student Research Forum.
+        </p>
+        <img class="newsImg" src="news_ci1.jpg" alt="Student forum">
+      </article>
+
+      <!-- 4 RIGHT -->
+      <article class="newsCard right">
+        <span class="branch" aria-hidden="true"></span>
+        <div class="newsDate">Apr 4, 2022</div>
+        <div class="newsTitle">CatheSure team wins multiple competitions</div>
+        <p>
+          Ally Reichart’s senior design team creation, CatheSure, a wireless pressure sensing device
+          integrated into a shunt to detect shunt malfunction in Hydrocephalus patients, won first
+          place at the Clemson CECAS Spark Challenge in March. They competed at the ACC InVenture competition,
+          pitching their device in front of a live audience, broadcasted on PBS against all 14 other ACC schools.
+          The CatheSure took home second place, winning $10,000, and the first team from Clemson to ever place at
+          the competition! They won first place again at the Spiro Institute Pitch Smackdown Competition, winning
+          another $10,000!
+        </p>
+        <img class="newsImg" src="news_cathesure.jpg" alt="Competition win">
+      </article>
+
+    </div>
+  </div>
+</div>
+
+
+
+<!-- PEOPLE: Main -->
+<div id="PeoplePage" class="page hidden">
+  <h1>People</h1>
+
+  <!-- PI preview card (CLICKABLE) -->
+  <section class="piCard piCard--clickable" role="button" tabindex="0" data-target="PeoplePIPage">
+    <img class="piImg" src="singapogu_headshot.jpg" alt="Dr. Joseph Singapogu">
+
+    <div class="piText">
+      <h2 class="piName">Dr. Joseph Singapogu, Ph.D.</h2>
+      <div class="piRole">Principal Investigator</div>
+
+      <div class="piQuick">
+        <div><strong>Title:</strong> Assistant Professor of Bioengineering</div>
+        <div><strong>Email:</strong> <a class="piLink" href="mailto:joseph@clemson.edu">joseph@clemson.edu</a></div>
+        <div><strong>Phone:</strong> <span class="piPhone">(864) 656-5395</span></div>
+      </div>
+
+      <div class="piCta">View full profile →</div>
+    </div>
+  </section>
+
+  <div class="peopleGrid">
+    <section class="peopleCard" role="button" tabindex="0" data-target="PeopleGradPage">
+      <h2>Graduate Students</h2>
+      <p>Meet our MS and PhD students and see what they’re working on.</p>
+      <div class="peopleCta">View Graduate Students →</div>
+    </section>
+
+    <section class="peopleCard" role="button" tabindex="0" data-target="PeopleUndergradPage">
+      <h2>Undergraduate Students</h2>
+      <p>Creative Inquiry, Honors, summer research, and BS/MS projects.</p>
+      <div class="peopleCta">View Undergraduate Students →</div>
+    </section>
+  </div>
+
+  <div class="alumniLinkRow">
+    <a class="alumniLink" href="#" data-target="PeopleAlumniPage">Where Our Alumni Go →</a>
+  </div>
+</div>
+
+<!-- PEOPLE: Principal Investigator -->
+<div id="PeoplePIPage" class="page hidden">
+  <h1>Principal Investigator</h1>
+
+  <section class="piProfile">
+    <div class="piProfileTop">
+      <img class="piProfileImg" src="singapogu_headshot.jpg" alt="Dr. Joseph Singapogu">
+
+      <div class="piProfileHeader">
+        <h2 class="piProfileName">Joseph Singapogu, Ph.D.</h2>
+        <div class="piProfileTitle">Assistant Professor of Bioengineering</div>
+
+        <div class="piProfileContacts">
+          <div><strong>Email:</strong> <a class="piLink" href="mailto:joseph@clemson.edu">joseph@clemson.edu</a></div>
+          <div><strong>Phone:</strong> <span class="piPhone">(864) 656-5395</span></div>
+          <div><strong>Faculty Webpage:</strong>
+            <a class="piLink" href="https://www.clemson.edu/" target="_blank" rel="noopener">Visit page</a>
+          </div>
+          <div><strong>Curriculum Vitae:</strong>
+            <a class="piLink"
+   href="https://cecas.clemson.edu/singapogulab/SingapoguDocuments/Singapogu-CV-Jan17.pdf"
+   target="_blank" rel="noopener">
+  Download Curriculum Vitae (PDF)
+</a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="piProfileSection">
+      <h3 class="piSectionHeading">Education</h3>
+      <ul class="piEduList">
+        <li><strong>Ph.D.</strong>, Clemson University, 2012 — Bioengineering</li>
+        <li><strong>M.S.</strong>, Clemson University, 2007 — Electrical Engineering</li>
+        <li><strong>B.Tech</strong>, Jawaharlal Nehru Technological University, 2004 — Electrical and Electronics Engineering</li>
+      </ul>
+    </div>
+
+    <div class="piProfileSection">
+      <h3 class="piSectionHeading">Biography</h3>
+      <p>
+        Dr. Joseph Ravi Singapogu joined Clemson University’s Department of Bioengineering as Assistant Professor in January 2018.
+        He is also affiliated with the Institute for Biological Interfaces in Engineering (IBIOE) at Clemson University and is an Embedded Scholar
+        in the Department of Surgery at the Greenville Health System (GHS).
+      </p>
+      <p>
+        Dr. Singapogu’s doctoral work focused on the design and testing of a novel haptic device for rendering force (haptic) feedback useful for laparoscopic surgical skills training.
+        Upon graduation, Dr. Singapogu participated in the National Science Foundation’s Innovation Corps (I-Corps) program, exploring the possibility of commercializing the haptic surgical simulation he previously developed.
+      </p>
+      <p>
+        From 2013, Dr. Singapogu was part of the Embedded Scholar program at Clemson and GHS fostering collaborations between clinicians and researchers in the area of medical skills training with simulation technologies.
+        Dr. Singapogu’s research has been funded by both federal and private agencies.
+      </p>
+      <p>
+        He has also served as a reviewer for several leading journals including <em>New England Journal of Medicine</em>, <em>Surgical Innovation</em> and
+        <em>IEEE Transactions on Human Machine Systems</em>.
+      </p>
+    </div>
+  </section>
+
+  <a class="learnMore" href="#" data-target="PeoplePage">← Back to People</a>
+</div>
+
+
+<!-- PEOPLE: Graduate Students -->
+<div id="PeopleGradPage" class="page hidden">
+  <h1>Graduate Students</h1>
+
+  <div class="peopleList">
+    <!-- Example person card -->
+    <article class="personCard">
+      <img class="personImg" src="person_placeholder.png" alt="Student headshot">
+      <div class="personInfo">
+        <div class="personName">Student Name</div>
+        <div class="personMeta">MS Student • Start: 2025</div>
+        <div class="personFocus"><strong>Focus:</strong> Sensor analytics for skill assessment</div>
+        <div class="personLinks">
+          <a href="#" class="personLink">LinkedIn</a>
+          <span class="dotSep">•</span>
+          <a href="#" class="personLink">Google Scholar</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Duplicate personCard blocks as needed -->
+  </div>
+
+  <a class="learnMore" href="#" data-target="PeoplePage">← Back to People</a>
+</div>
+
+<!-- PEOPLE: Undergraduate Students -->
+<div id="PeopleUndergradPage" class="page hidden">
+  <h1>Undergraduate Students</h1>
+
+  <div class="peopleList">
+    <article class="personCard">
+      <img class="personImg" src="person_placeholder.png" alt="Student headshot">
+      <div class="personInfo">
+        <div class="personName">Student Name</div>
+        <div class="personMeta">Creative Inquiry • Class of 2026</div>
+        <div class="personFocus"><strong>Project:</strong> Simulator instrumentation + data analysis</div>
+      </div>
+    </article>
+  </div>
+
+  <a class="learnMore" href="#" data-target="PeoplePage">← Back to People</a>
+</div>
+
+<!-- PEOPLE: Alumni -->
+<div id="PeopleAlumniPage" class="page hidden">
+  <h1>Where Our Alumni Go</h1>
+
+  <div class="alumniGrid">
+    <section class="alumniCard">
+      <h2>Industry</h2>
+      <ul class="alumniList">
+        <li>Company Name — Role</li>
+        <li>Company Name — Role</li>
+      </ul>
+    </section>
+
+    <section class="alumniCard">
+      <h2>Graduate / Medical School</h2>
+      <ul class="alumniList">
+        <li>Program — University</li>
+        <li>Program — University</li>
+      </ul>
+    </section>
+
+    <section class="alumniCard">
+      <h2>Residency / Clinical Training</h2>
+      <ul class="alumniList">
+        <li>Institution — Specialty</li>
+      </ul>
+    </section>
+  </div>
+
+  <a class="learnMore" href="#" data-target="PeoplePage">← Back to People</a>
+</div>
+
+
+      <!-- RESEARCH -->
+      <div id="ResearchPage" class="page hidden">
+        <h1>Research</h1>
+
+        <div class="researchSection">
+
+          <!-- Row 1: image LEFT, text RIGHT -->
+          <section class="researchRow researchRow--left">
+            <div class="researchImgWrap">
+              <img src="CannulationSimulator.jpg" alt="Research area 1" class="researchImg">
+            </div>
+
+            <div class="researchTextBlock">
+              <h2 class="researchHeading">Simulator Validation for Training Hemodialysis Cannulation Skills</h2>
+              <ul class="researchBullets">
+                <li>Sensorized simulators for objective performance assessment</li>
+                <li>Metrics that support training feedback and improvement</li>
+              </ul>
+              <a class="learnMore" href="#" data-target="ResearchSkillPage">LEARN MORE</a>
+            </div>
+          </section>
+
+          <!-- Row 2: image RIGHT, text LEFT -->
+          <section class="researchRow researchRow--right">
+            <div class="researchImgWrap">
+              <img src="SensorSuturingSkill.jpg" alt="Research area 2" class="researchImg">
+            </div>
+
+            <div class="researchTextBlock">
+              <h2 class="researchHeading">Sensor-fusion for Assessment of Surgical Suturing Skills</h2>
+              <ul class="researchBullets">
+                <li>Robotic + computational methods to support clinical procedures</li>
+                <li>Data-driven guidance for needle insertion & related tasks</li>
+              </ul>
+              <a class="learnMore" href="#" data-target="ResearchRoboticsPage">LEARN MORE</a>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <!-- RESEARCH: Learn More page 1 -->
+<div id="ResearchSkillPage" class="page hidden">
+  <h1>Simulation & Skill Assessment</h1>
+
+  <p>Coming soon.</p>
+
+  <a class="learnMore" href="#" data-target="ResearchPage">← Back to Research</a>
+</div>
+
+<!-- RESEARCH: Learn More page 2 -->
+<div id="ResearchRoboticsPage" class="page hidden">
+  <h1>Robotics & Procedure Guidance</h1>
+
+    <p>Coming soon.</p>
+
+  <a class="learnMore" href="#" data-target="ResearchPage">← Back to Research</a>
+</div>
+
+      
+      <!-- PUBLICATIONS -->
+<div id="PublicationsPage" class="page hidden">
+  <h1>Refereed Journal Publications and Conference Proceedings</h1>
+
+  <div class="pubSection">
+
+    <!-- ===================== 2023 ===================== -->
+    <section class="pubYearCard">
+      <h2 class="pubYearHeading">2023</h2>
+      <ul class="pubList">
+        <li>
+          A. M. Shayan, S. Singh, J. Gao, R. Groff, and R. Singapogu,
+          “Objective Metrics Based on Hand Rotation for Vascular Suturing Skills Assessment,”
+          peer-reviewed abstract in
+          <em>Annual American College of Surgeons (ACS) 2023 Surgeons and Engineers: A Dialogue on Surgical Simulation</em>,
+          Mar. 2023.
+          <a class="pubLink"
+   href="https://www.researchgate.net/publication/369197650_Objective_Metrics_Based_on_Hand_Rotation_for_Vascular_Suturing_Skills_Assessment"
+   target="_blank" rel="noopener">
+  ResearchGate article
+</a>
+          <strong>(Accepted for podium presentation)</strong>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== 2022 ===================== -->
+    <section class="pubYearCard">
+      <h2 class="pubYearHeading">2022</h2>
+      <ul class="pubList">
+        <li>
+          A. M. Shayan, S. Singh, J. Gao, Z. Liu, R. Groff, and R. Singapogu,
+          “Are Metrics That Quantify Suturing Skills Different for Performance by Pronation Versus Supination?”
+          peer-reviewed abstract in
+          <em>Annual American College of Surgeons (ACS) 2022 Surgeons and Engineers: A Dialogue on Surgical Simulation</em>,
+          Mar. 2022.
+          <a class="pubLink"
+   href="https://www.researchgate.net/publication/360374897_Are_Metrics_That_Quantify_Suturing_Skills_Different_for_Performance_by_Pronation_Versus_Supination"
+   target="_blank" rel="noopener">
+  ResearchGate article
+</a>
+
+        </li>
+
+        <li>
+          L. Petersen, Z. Liu, J. Bible, D. Shukla, and R. Singapogu,
+          “Simulator-Based Metrics for Quantifying Vascular Palpation Skill for Cannulation,”
+          <em>IEEE Access</em>, vol. 10, pp. 66862–66873, Jun. 2022.
+          <a class="doiLink"
+             href="https://doi.org/10.1109/ACCESS.2022.3184303"
+             target="_blank" rel="noopener">
+            doi:10.1109/ACCESS.2022.3184303
+          </a>
+        </li>
+
+        <li>
+          S. Singh, C. VanAtter, and R. Singapogu,
+          “Phase-Based Assessment of Arthroscopic Skill Using Motion Smoothness Metrics: A Simulator-Based Proof-of-Concept Study,”
+          <em>Healthcare and Medical Devices</em>, vol. 51, p. 58, Jul. 2022.
+          <a class="doiLink"
+             href="https://doi.org/10.54941/ahfe1002099"
+             target="_blank" rel="noopener">
+            https://doi.org/10.54941/ahfe1002099
+          </a>
+        </li>
+
+        <li>
+          I. Kil, J. F. Eidt, R. E. Groff, and R. B. Singapogu,
+          “Assessment of Open Surgery Suturing Skill: Simulator Platform, Force-Based, and Motion-Based Metrics,”
+          <em>Frontiers in Medicine</em>, vol. 9, Aug. 2022.
+          <a class="doiLink"
+             href="https://doi.org/10.3389/fmed.2022.897219"
+             target="_blank" rel="noopener">
+            doi:10.3389/fmed.2022.897219
+          </a>
+          <span class="plainText">PMID: 36111107</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== 2021 ===================== -->
+    <section class="pubYearCard">
+      <h2 class="pubYearHeading">2021</h2>
+      <ul class="pubList">
+        <li>
+          Z. Liu, J. Bible, L. Petersen, P. Roy-Chaudhury, J. Geissler,
+          D. Brouwer-Maier, and R. Singapogu,
+          “Measuring Cannulation Skills for Hemodialysis: Objective versus Subjective Assessment,”
+          <em>Frontiers in Medicine</em>, vol. 8, 2021.
+          <a class="doiLink"
+             href="https://doi.org/10.3389/fmed.2021.777186"
+             target="_blank" rel="noopener">
+            doi:10.3389/fmed.2021.777186
+          </a>
+        </li>
+
+        <li>
+          S. P. Singh, J. Bible, Z. Liu, Z. Zhang, and R. Singapogu,
+          “Motion Smoothness Metrics for Cannulation Skill Assessment: What Factors Matter?,”
+          <em>Frontiers in Robotics and AI</em>, vol. 8, Apr. 2021.
+          <a class="doiLink"
+             href="https://doi.org/10.3389/frobt.2021.625003"
+             target="_blank" rel="noopener">
+            doi:10.3389/frobt.2021.625003
+          </a>
+        </li>
+
+        <li>
+          R. Singapogu, A. Chowdhury, P. Roy-Chaudhury, and D. Brouwer-Maier,
+          “Simulator-Based Hemodialysis Cannulation Skills Training: A New Horizon?,”
+          <em>Clinical Kidney Journal</em>, vol. 14, no. 2, pp. 465–470, Feb. 2021.
+          <a class="doiLink"
+             href="https://doi.org/10.1093/ckj/sfaa206"
+             target="_blank" rel="noopener">
+            doi:10.1093/ckj/sfaa206
+          </a>
+        </li>
+
+        <li>
+          Z. Liu, Z. Zhang, D. Kunkel, P. Roy-Chaudhury, and R. Singapogu,
+          “Is Experience in Hemodialysis Cannulation Related to Expertise? A Metrics-Based Investigation for Skills Assessment,”
+          <em>Annals of Biomedical Engineering</em>, Jan. 2021.
+          <a class="doiLink"
+             href="https://doi.org/10.1007/s10439-020-02708-5"
+             target="_blank" rel="noopener">
+            doi:10.1007/s10439-020-02708-5
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</div>
+
+
+
+<!-- ===== JOIN OUR LAB (DROP-IN SECTION) ===== -->
+<div id="JoinOurLabPage" class="page hidden">
+  <h1>Join Our Lab</h1>
+
+  <div class="joinGrid">
+
+    <!-- Graduate Students -->
+    <section class="joinCard">
+      <h2 class="joinHeading">Graduate Students</h2>
+
+      <p>
+        Our research is highly interdisciplinary and occurs at the interface of several disciplines including biomedical,
+        computer, and electrical engineering, clinical medicine, and human factors psychology. Our lab would like to hear
+        from you if you are interested in our research.
+      </p>
+
+      <p>
+        If so, please send an email to Dr. Singapogu that describes your previous research and/or work experience, how your
+        research interests align with the Singapogu lab, and why you would like to work in Dr. Singapogu’s lab.
+      </p>
+
+      <div class="joinSubsection">
+        <h3>Required &amp; Helpful Skills</h3>
+        <ul class="joinList">
+          <li>Strong interest in research and problem-solving</li>
+          <li>Background in biomedical engineering or a closely related field</li>
+          <li>Programming experience (MATLAB, Python, or similar) is helpful</li>
+          <li>Experience with data analysis, sensors, or experimental methods is beneficial</li>
+        </ul>
+      </div>
+
+      <div class="joinSubsection">
+        <h3>What isn’t required</h3>
+        <ul class="joinList">
+          <li>Prior clinical experience</li>
+          <li>Prior robotics experience</li>
+          <li>Expert-level programming skills at entry</li>
+        </ul>
+      </div>
+
+      <div class="joinSubsection">
+        <h3>Time commitment</h3>
+        <p class="joinBodyText">
+          Graduate students are expected to treat research as a primary responsibility, consistent with full-time graduate
+          study expectations. Time commitment varies by project and degree track.
+        </p>
+      </div>
+    </section>
+
+    <!-- Undergraduate Students -->
+    <section class="joinCard">
+      <h2 class="joinHeading">Undergraduate Students</h2>
+
+      <p>
+        Getting involved in research is a great way to supplement your education and apply knowledge learned from class.
+        Our lab has opportunities for undergraduate research through several avenues:
+      </p>
+
+      <ul class="joinList">
+        <li>Creative inquiry</li>
+        <li>Honors research</li>
+        <li>Summer research</li>
+        <li>BS/MS research</li>
+      </ul>
+
+      <p class="joinBodyText">
+        For students interested in pursuing undergraduate research opportunities in the lab, please email Dr. Singapogu.
+      </p>
+
+      <div class="joinSubsection">
+        <h3>Helpful skills</h3>
+        <ul class="joinList">
+          <li>Curiosity and willingness to learn</li>
+          <li>Basic programming or data analysis experience</li>
+          <li>Strong communication and teamwork skills</li>
+        </ul>
+      </div>
+
+      <div class="joinSubsection">
+        <h3>Time commitment</h3>
+        <p class="joinBodyText">
+          Undergraduate research commitments vary by pathway, but typically range from 5–10 hours per week during the
+          academic year, with increased involvement during summer research programs.
+        </p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="joinEmail">
+    Interested students should email
+    <a href="mailto:joseph@clemson.edu">joseph@clemson.edu</a>
+  </div>
+</div>
+
+
+      <!-- CONTACT -->
+<div id="ContactUsPage" class="page hidden">
+  <h1>Contact Us</h1>
+
+  <div class="contactLayout">
+    <!-- LEFT: text card -->
+    <div class="contactCard">
+      <p class="contactIntro">
+  For general questions and information, please contact Dr. Singapogu
+</p>
+
+      <p class="contactName">
+        Joseph Singapogu, Ph.D.<br>
+        Department of Bioengineering<br>
+        Clemson University<br>
+        Clemson, SC 29634<br>
+        <a class="contactLink" href="mailto:joseph@clemson.edu">joseph@clemson.edu</a>
+      </p>
+
+      <div class="contactInfo">
+        <div><strong>Office:</strong> 520 Rhodes Research Center</div>
+        <div><strong>Phone:</strong> 864-656-5395</a></div>
+        <div><strong>The Singapogu Lab:</strong> 516 Rhodes Research Center</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: image -->
+    <div class="contactImgWrap">
+      <img src="rhodesbuilding.jpg" alt="Rhodes Research Center building" class="contactImg">
+    </div>
+  </div>
+</div>
+
+
+    </main>
+  </div>
+
+<script>
+  // ---------------- Page switching (works for banner + dropdown + learnMore) ----------------
+  const pages = document.querySelectorAll(".page");
+
+  function showPage(pageId) {
+    pages.forEach(p => p.classList.toggle("hidden", p.id !== pageId));
+  }
+
+  // Attach click handlers to ANY element that has data-target
+  document.querySelectorAll("[data-target]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      // prevent anchor links (#) from jumping
+      if (el.tagName.toLowerCase() === "a") e.preventDefault();
+      showPage(el.dataset.target);
+    });
+  });
+
+  // show Home by default
+  showPage("HomePage");
+
+  // ---------------- Slideshow ----------------
+  const slideshow = document.querySelector("#HomePage .slideshow");
+  const slides = slideshow.querySelectorAll(".slide");
+  const dots = slideshow.querySelectorAll(".dot");
+  const prevBtn = slideshow.querySelector(".slideBtn.prev");
+  const nextBtn = slideshow.querySelector(".slideBtn.next");
+
+  let idx = 0;
+  let timer = null;
+  const INTERVAL_MS = 10000;
+
+  function renderSlide(newIdx){
+    idx = (newIdx + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("is-active", i === idx));
+    dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+  }
+
+  function next(){ renderSlide(idx + 1); }
+  function prev(){ renderSlide(idx - 1); }
+
+  function startTimer(){
+    stopTimer();
+    timer = setInterval(next, INTERVAL_MS);
+  }
+
+  function stopTimer(){
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  prevBtn.addEventListener("click", () => { prev(); startTimer(); });
+  nextBtn.addEventListener("click", () => { next(); startTimer(); });
+  dots.forEach((dot, i) => dot.addEventListener("click", () => { renderSlide(i); startTimer(); }));
+
+  slideshow.addEventListener("mouseenter", stopTimer);
+  slideshow.addEventListener("mouseleave", startTimer);
+
+  renderSlide(0);
+  startTimer();
+</script>
+
+  <footer id="siteFooter">
+    <div class="footerInner">
+      Department of Bioengineering | 301 Rhodes Research Center, Clemson, SC 29634-0905
+    </div>
+  </footer>
+
+</body>
+</html>
